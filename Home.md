@@ -12,7 +12,7 @@ Welcome to the Test wiki!
 "1234567890ABCDEF1234567890ABCDEF1234567890ABCDEF1234567890ABCDEF"
 "TESTCASE1234\u0008567890123456"
 "5"
-"JOHN DOE SMITH"
+"JOHN DOE SMITH\ud83d\ude03"
 "7"
 "7"
 "<div style=\"color:red;\">eng \"test quotes\"</div>"
