@@ -5,4 +5,4 @@
 | stats sum(actual_count) as total_actual, sum(expected_count) as total_expected by export_date
 | eval difference = abs(total_actual - total_expected)
 | where difference != 0
-| table export_date, total_actual, total_expected, difference
+| table export_date, total_actual, total_expected, difference export_date=strftime(now(), "%Y-%m-%d")
