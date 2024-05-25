@@ -12,3 +12,10 @@ earliest=-20m@m latest=now
 | stats count
 | where count > 0
 | eval NetcoolTitle="Discrepancy detected between actual and expected row counts for TRANSACTION file type"
+
+
+
+
+
+
+*/20 * * * *
