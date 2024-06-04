@@ -1,7 +1,4 @@
-public String sanitizeString(String inputString) {
-    return inputString != null ? StringUtils.defaultString(inputString)
-            .replaceAll(blockedList, "")
-            .replaceAll(Jsoup.clean(EmojiParser.removeAllEmojis(""), Safelist.none()), "")
-            .replaceAll(allowedList != null ? allowedList : "", "")
-            : null;
-}
+        String emojiPattern = "[\\p{InEmoticons}\\p{InDingbats}\\p{InMiscellaneousSymbolsAndPictographs}\\p{InSupplementalSymbolsAndPictographs}\\p{InSymbolsAndPictographsExtendedA}\\p{InSymbolsAndPictographsExtendedB}\\p{InTransportAndMapSymbols}]";
+        Pattern pattern = Pattern.compile(emojiPattern);
+        Matcher matcher = pattern.matcher(input);
+        return matcher.replaceAll("");
