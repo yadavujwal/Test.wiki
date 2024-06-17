@@ -1,10 +1,17 @@
-@Service
-public class KafkaConsumerService {
+import org.springframework.batch.core.step.skip.SkipPolicy;
 
-  private final Logger logger = LoggerFactory.getLogger(KafkaConsumerService.class);
+public class CustomSkipPolicy implements SkipPolicy {
+    private int skipLimit;
 
-  @KafkaListener(topics = "your_topic_name", groupId = "your_group_id")
-  public void consume(String message) {
-    logger.info(String.format("#### -> Consumed message -> %s", message));
-  }
+    public CustomSkipPolicy(int skipLimit) {
+        this.skipLimit = skipLimit;
+    }
+
+    @Override
+    public boolean shouldSkip(Throwable t, int skipCount) {
+        if (t instanceof SpecificException && skipCount < skipLimit) {
+            return true;
+        }
+        return false;
+    }
 }
