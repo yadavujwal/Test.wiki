@@ -1,17 +1,3 @@
-import org.springframework.batch.core.step.skip.SkipPolicy;
-
-public class CustomSkipPolicy implements SkipPolicy {
-    private int skipLimit;
-
-    public CustomSkipPolicy(int skipLimit) {
-        this.skipLimit = skipLimit;
-    }
-
-    @Override
-    public boolean shouldSkip(Throwable t, int skipCount) {
-        if (t instanceof SpecificException && skipCount < skipLimit) {
-            return true;
-        }
-        return false;
-    }
-}
+DELETE FROM your_table
+WHERE updt_ts < '2018-06-17 00:00:00'
+   OR updt_ts >= '2018-06-18 00:00:00';
