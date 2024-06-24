@@ -1,3 +1,3 @@
 DELETE FROM your_table
-WHERE updt_ts < '2018-06-17 00:00:00'
-   OR updt_ts >= '2018-06-18 00:00:00';
+WHERE updt_ts < TO_TIMESTAMP('2018-06-17 00:00:00', 'YYYY-MM-DD HH24:MI:SS')
+   OR updt_ts >= TO_TIMESTAMP('2018-06-18 00:00:00', 'YYYY-MM-DD HH24:MI:SS');
