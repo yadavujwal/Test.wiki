@@ -1,8 +1,14 @@
-resilience4j:
-  retry:
-    instances:
-      myRetry:
-        maxRetryAttempts: 3
-        waitDuration: 500ms
-        retryExceptions:
-          - java.lang.RuntimeException
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.AfterThrowing;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+public class MethodExceptionInterceptor {
+
+    @AfterThrowing(pointcut = "execution(* ABC.X(..))", throwing = "exception")
+    public void handleMethodException(Exception exception) {
+        // Your custom exception handling logic here
+        // ...
+    }
+}
