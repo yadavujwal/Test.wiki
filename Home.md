@@ -1,1 +1,3 @@
-m
+TokenActivationDate: This column's value is determined using a nested CASE statement within the NVL() function. It checks if DDWA.DGTL_WLLT_PROVD_ID equals '55555555555'. If true, it selects the first EVT_UPDT_TS formatted as 'YYYY-MM-DD' from PROV_FEED_EVT_LOAD where DGTL_WLLT_EVT_TYPE_CD is 'TKN-ASSIGN' for PROVN_RQST_ID. If false, it selects the first EVT_UPDT_TS similarly for 'TKN-ACTIVN' or 'PWC-PROV-TKN'. If no suitable records are found, it defaults to '0001-01-01'.
+
+TokenActivationTime: Similarly, this column's value is determined using a nested CASE statement within NVL(). It checks conditions based on DGTL_WLLT_PROVD_ID and retrieves EVT_UPDT_TS formatted as 'HH24:MI:SS' from PROV_FEED_EVT_LOAD based on the event type ('TKN-ASSIGN' or 'TKN-ACTIVN', 'PWC-PROV-TKN'). If no records match, it defaults to '00:00:00'.
