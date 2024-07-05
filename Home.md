@@ -1,1 +1,1 @@
-: Extract the first occurrence of $.WLTACCTSCR from JSON data stored in DATA_ELE_VAL_TX, focusing on specific event types (LINK-PROVN and STD-IN-ADVC) and ordering by event timestamp.
+ a
