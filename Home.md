@@ -1,1 +1,1 @@
-It selects the most recent PANSRC value associated with the provisioning request identified by DDWA.PROVN_RQST_ID and the event type 'CHECK-ELIGI'
+A
