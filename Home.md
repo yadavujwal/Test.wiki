@@ -4,4 +4,4 @@ FROM your_table,
          key VARCHAR2(100) PATH '$.key',
          value VARCHAR2(100) PATH '$.value'
      )) jt
-WHERE jt.value NOT LIKE '%[A-Za-z0-9]%';
+WHERE jt.value IS NULL OR jt.value = '';
